@@ -26,6 +26,24 @@
       "url": "https://www.roblox.com/es/games/131357916064980/TDL-CLUB",
       "imagen": "assets/img/poster-club.webp",
       "posicion": "top"
+    },
+    {
+      "titulo": "Tragic haceme caso",
+      "etiqueta": "TDL Studios",
+      "descripcion": "Me proyecto AAAA",
+      "boton": "Discord",
+      "url": "https://discord.gg/uGdWzmVncU",
+      "imagen": "assets/img/proyectada.gif",
+      "posicion": "bottom"
+    },
+    {
+      "titulo": "Postulaciones en revisión",
+      "etiqueta": "Comunidad",
+      "descripcion": "Postúlate en nuestra web.",
+      "boton": "Postularme",
+      "url": "https://studiotdl.github.io/#postulacion",
+      "imagen": "assets/img/ardilla.gif",
+      "posicion": "center"
     }
   ],
   "noticias": [
