@@ -26,14 +26,6 @@
       "url": "https://www.roblox.com/es/games/131357916064980/TDL-CLUB",
       "imagen": "assets/img/poster-club.webp",
       "posicion": "top"
-    },
-    {
-      "titulo": "TDL Network",
-      "etiqueta": "Servidor",
-      "descripcion": "Juega con la comunidad.",
-      "boton": "Próximamente",
-      "imagen": "assets/img/poster-network.webp",
-      "posicion": "top"
     }
   ],
   "noticias": [
