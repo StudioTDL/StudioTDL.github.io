@@ -5,19 +5,70 @@
     "youtube": "https://www.youtube.com/@Emre_Rekt",
     "tienda": "",
     "soporte": "https://discord.gg/uGdWzmVncU",
-    "web": ""
+    "web": "https://studiotdl.github.io",
+    "postular": "https://studiotdl.github.io/#postulacion"
   },
   "proyectos": [
-    { "titulo": "A la deriva en Marte", "etiqueta": "Serie de Minecraft", "descripcion": "Supervivencia. Ciencia. Misterio.", "boton": "Ver en YouTube", "url": "https://www.youtube.com/@Emre_Rekt", "imagen": "assets/img/marte.webp" },
-    { "titulo": "Servidor de la serie", "etiqueta": "Minecraft", "descripcion": "Entra al servidor de A la deriva en Marte.", "boton": "Conectar", "instancia": "marte-test", "imagen": "assets/img/poster-marte.webp" },
-    { "titulo": "TDL Club", "etiqueta": "Roblox", "descripcion": "Nuestro juego oficial en Roblox.", "boton": "Jugar", "url": "https://www.roblox.com/es/games/131357916064980/TDL-CLUB", "imagen": "assets/img/club.webp" }
+    {
+      "titulo": "A la deriva en Marte",
+      "etiqueta": "Serie",
+      "descripcion": "Serie de supervivencia en Minecraft.",
+      "boton": "Jugar",
+      "imagen": "assets/img/poster-marte.webp",
+      "posicion": "top",
+      "instancia": "marte-test"
+    },
+    {
+      "titulo": "TDL Club",
+      "etiqueta": "Roblox",
+      "descripcion": "El juego oficial en Roblox.",
+      "boton": "Jugar",
+      "url": "https://www.roblox.com/es/games/131357916064980/TDL-CLUB",
+      "imagen": "assets/img/poster-club.webp",
+      "posicion": "top"
+    },
+    {
+      "titulo": "TDL Network",
+      "etiqueta": "Servidor",
+      "descripcion": "Juega con la comunidad.",
+      "boton": "Próximamente",
+      "imagen": "assets/img/poster-network.webp",
+      "posicion": "top"
+    }
   ],
   "noticias": [
-    { "titulo": "Testeo de jefes – A la deriva en Marte", "etiqueta": "Evento", "texto": "Testeo esperado para el 16 de diciembre: probaremos a los jefes. ¡Atento al Discord!", "fecha": "2026-12-16", "imagen": "assets/img/evento.webp" },
-    { "titulo": "A la deriva en Marte – Próximo capítulo", "etiqueta": "Serie de Minecraft", "texto": "El viaje continúa…", "fecha": "2026-12-12", "imagen": "assets/img/marte.webp" },
-    { "titulo": "Nuevo launcher en desarrollo", "etiqueta": "TDL Studios", "texto": "Estamos construyendo nuestro propio launcher.", "fecha": "2026-12-09" }
+    {
+      "titulo": "Testeo de jefes – A la deriva en Marte",
+      "etiqueta": "Evento",
+      "texto": "Testeo esperado para el 16 de diciembre: probaremos a los jefes. ¡Atento al Discord!",
+      "fecha": "2026-12-16",
+      "imagen": "assets/img/evento.webp"
+    },
+    {
+      "titulo": "A la deriva en Marte – Próximo capítulo",
+      "etiqueta": "Serie de Minecraft",
+      "texto": "El viaje continúa…",
+      "fecha": "2026-12-12",
+      "imagen": "assets/img/poster-marte.webp"
+    },
+    {
+      "titulo": "Nuevo launcher en desarrollo",
+      "etiqueta": "TDL Studios",
+      "texto": "Estamos construyendo nuestro propio launcher.",
+      "fecha": "2026-12-09"
+    }
   ],
   "instancias": [
-    { "id": "marte-test", "nombre": "A la deriva en Marte · Test", "version": "1.21.1", "descripcion": "Instancia de pruebas de la serie (testeo de jefes).", "ip": "", "activa": false, "revision": 1, "archivos": [], "imagen": "assets/img/poster-marte.webp" }
+    {
+      "id": "marte-test",
+      "nombre": "A la deriva en Marte · Test",
+      "version": "1.21.1",
+      "descripcion": "Instancia de pruebas de la serie (testeo de jefes).",
+      "ip": "",
+      "activa": false,
+      "revision": 1,
+      "archivos": [],
+      "imagen": "assets/img/poster-marte.webp"
+    }
   ]
 }
