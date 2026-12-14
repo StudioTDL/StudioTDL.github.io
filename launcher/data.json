@@ -15,7 +15,7 @@
       "descripcion": "Serie de supervivencia en Minecraft.",
       "boton": "Jugar",
       "imagen": "assets/img/poster-marte.webp",
-      "posicion": "top",
+      "posicion": "center",
       "instancia": "marte-test"
     },
     {
@@ -25,7 +25,7 @@
       "boton": "Jugar",
       "url": "https://www.roblox.com/es/games/131357916064980/TDL-CLUB",
       "imagen": "assets/img/poster-club.webp",
-      "posicion": "top"
+      "posicion": "center"
     },
     {
       "titulo": "Tragic haceme caso",
