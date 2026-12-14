@@ -127,7 +127,11 @@ footer a{color:var(--mist);text-underline-offset:3px;text-decoration-color:var(-
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease-out),transform .9s var(--ease-out)}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
-</style>
+.hero::after{content:"";position:absolute;inset:0;z-index:-3;background:url(assets/img/banner.webp) center/cover;opacity:.55}
+h1:has(.hero-logo){transform:none;animation:none}.hero-logo{width:min(560px,86vw);margin:0 auto;mix-blend-mode:lighten}
+.hero-div{width:min(420px,70vw);margin:.4rem auto 0;mix-blend-mode:lighten}
+.mars-img{margin-top:2rem;width:100%;max-width:380px;border-radius:14px;border:1px solid var(--line);box-shadow:0 30px 80px -20px rgb(227 18 45 / .45)}
+.serie{background:linear-gradient(180deg,var(--ink),rgb(20 12 14 / .9) 18%,rgb(20 12 14 / .9) 82%,var(--ink)),url(assets/img/rosa-esquina.png) right bottom/420px no-repeat}</style>
 </head>
 <body>
 
@@ -155,8 +159,8 @@ footer a{color:var(--mist);text-underline-offset:3px;text-decoration-color:var(-
 <section class="hero" id="inicio">
   <div class="slash a"></div><div class="slash b"></div>
   <div class="wrap">
-    <img class="emblem" src="assets/skull.png" alt="Emblema de TDL Studio: calavera con una rosa">
-    <h1>TDL <span>Studio</span></h1>
+    <img class="emblem" src="assets/skull.png" style="mix-blend-mode:lighten" alt="Emblema de TDL Studio: calavera con una rosa">
+    <h1><img class="hero-logo" src="assets/img/tdl-logo.png" alt="TDL Studios"></h1><img class="hero-div" src="assets/img/divisor.png" alt="">
     <p class="motto">Creamos<i>/</i>Desarrollamos<i>/</i>Compartimos</p>
     <p class="quote">«Ideas que trascienden.»</p>
     <div class="hero-cta">
@@ -203,7 +207,7 @@ footer a{color:var(--mist);text-underline-offset:3px;text-decoration-color:var(-
       <ul class="roles" aria-label="Roles que buscamos">
         <li>Actor / jugador</li><li>Voz</li><li>Editor de video</li><li>Constructor</li><li>Guionista</li><li>Modelador / animador</li>
       </ul>
-      <div class="mars" role="img" aria-label="Ilustración de Marte"></div>
+      <img class="mars-img" src="assets/img/poster-marte.webp" alt="A la deriva en Marte, serie de Minecraft">
     </div>
 
     <form id="postulacion" class="reveal" name="postulacion" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
