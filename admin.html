@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Admin · TDL Studios Launcher</title>
+<style>
+:root{--ink:#0b0708;--ink-2:#140c0e;--ink-3:#1d1114;--line:#3a1a20;--bone:#f3e9e7;--mist:#c9b4b2;--dim:#9a8280;--red:#e3122d;--green:#2fd05a}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ink);color:var(--bone);font:15px/1.5 system-ui,sans-serif;padding:24px;max-width:1000px;margin:auto}
+h1{font-size:1.6rem}h1 b{color:var(--red)}
+h2{font-size:1.2rem;margin:28px 0 10px;display:flex;justify-content:space-between;align-items:center}
+p.help{color:var(--dim);margin:6px 0 16px}
+.top{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+button,.file{font:inherit;color:#fff;background:var(--ink-3);border:1px solid var(--line);border-radius:8px;padding:.5rem 1rem;cursor:pointer}
+button:hover,.file:hover{border-color:var(--red)}
+button.primary{background:var(--red);border-color:var(--red)}
+button.del{background:none;color:#ff8a96;padding:.3rem .7rem}
+.file input{display:none}
+.item{background:var(--ink-2);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 12px;align-items:end}
+label{display:grid;gap:3px;font-size:.82rem;color:var(--mist)}
+input,textarea,select{font:inherit;color:var(--bone);background:var(--ink);border:1px solid var(--line);border-radius:6px;padding:.4rem .6rem}
+input:focus,textarea:focus{outline:none;border-color:var(--red)}
+label.chk{display:flex;align-items:center;gap:.5rem;color:var(--bone)}
+.ok{color:var(--green)}
+</style>
+</head>
+<body>
+<h1>Panel admin · TDL Studios <b>Launcher</b></h1>
+<p class="help">Edita lo que ven los jugadores en el launcher. Al terminar, pulsa <b>Descargar data.json</b> y súbelo a tu web en <code>launcher/data.json</code>. Todos los launchers lo leerán al abrirse.</p>
+<div class="top">
+  <label class="file">Abrir data.json<input type="file" id="open" accept=".json,application/json"></label>
+  <button id="load">Cargar el publicado</button>
+  <button class="primary" id="save">Descargar data.json</button>
+  <span id="msg"></span>
+</div>
+
+<h2>General</h2>
+<div class="item" id="general"></div>
+
+<h2>Instancias <button data-add="instancias">+ Añadir instancia</button></h2>
+<p class="help">Solo se ven las que pongas aquí. Si no está marcada como <b>Activa</b> o no tiene IP, sale como "Inactiva" y no se puede jugar.</p>
+<div id="instancias"></div>
+
+<h2>Noticias <button data-add="noticias">+ Añadir noticia</button></h2>
+<div id="noticias"></div>
+
+<h2>Proyectos <button data-add="proyectos">+ Añadir proyecto</button></h2>
+<p class="help">Si pones un ID de instancia, el botón conecta a esa instancia; si no, abre la URL.</p>
+<div id="proyectos"></div>
+
+<script>
+const SCHEMA = {
+  instancias: [["id","ID (sin espacios)"],["nombre","Nombre"],["version","Versión de Minecraft"],["ip","IP del servidor (ej. play.tdl.net)"],["descripcion","Descripción"],["imagen","Imagen (opcional)"],["revision","Revisión (súbela para que salga Actualizar)","number"],["activa","Activa","bool"]],
+  noticias: [["titulo","Título"],["etiqueta","Etiqueta (Serie, Eventos…)"],["texto","Texto"],["fecha","Fecha","date"],["imagen","Imagen (ej. assets/img/evento.webp)"]],
+  proyectos: [["titulo","Título"],["etiqueta","Etiqueta (Serie, Roblox, Servidor)"],["descripcion","Descripción"],["boton","Texto del botón"],["url","URL (opcional)"],["instancia","ID de instancia (opcional)"],["imagen","URL de imagen (opcional)"]]
+};
+const NEW = {
+  instancias: () => ({ id: "nueva", nombre: "Nueva instancia", version: "1.21.1", ip: "", descripcion: "", revision: 1, archivos: [], activa: false }),
+  noticias: () => ({ titulo: "", etiqueta: "", texto: "", fecha: new Date().toISOString().slice(0,10) }),
+  proyectos: () => ({ titulo: "", etiqueta: "", descripcion: "", boton: "Ver", url: "" })
+};
+let data = { lema: "", enlaces: {}, proyectos: [], noticias: [], instancias: [] };
+const $ = s => document.querySelector(s);
+const msg = (t, ok) => { $("#msg").textContent = t; $("#msg").className = ok ? "ok" : ""; };
+
+function field(obj, key, label, type) {
+  const l = document.createElement("label");
+  if (type === "bool") {
+    l.className = "chk";
+    const i = Object.assign(document.createElement("input"), { type: "checkbox", checked: !!obj[key] });
+    i.onchange = () => obj[key] = i.checked; l.append(i, label);
+  } else {
+    const i = Object.assign(document.createElement("input"), { type: type || "text", value: obj[key] ?? "" });
+    i.oninput = () => obj[key] = type === "number" ? +i.value : i.value; l.append(label, i);
+  }
+  return l;
+}
+
+function render() {
+  const g = $("#general"); g.innerHTML = "";
+  g.append(field(data, "lema", "Lema del banner"));
+  for (const k of ["discord","youtube","tienda","soporte","web"]) g.append(field(data.enlaces, k, "Enlace " + k));
+  for (const list of Object.keys(SCHEMA)) {
+    const box = $("#" + list); box.innerHTML = "";
+    (data[list] || []).forEach((obj, idx) => {
+      const d = document.createElement("div"); d.className = "item";
+      for (const [k, label, type] of SCHEMA[list]) d.append(field(obj, k, label, type));
+      const del = Object.assign(document.createElement("button"), { className: "del", textContent: "Eliminar" });
+      del.onclick = () => { if (confirm("¿Eliminar?")) { data[list].splice(idx, 1); render(); } };
+      d.append(del); box.append(d);
+    });
+  }
+}
+
+document.querySelectorAll("[data-add]").forEach(b => b.onclick = () => { const k = b.dataset.add; (data[k] ||= []).unshift(NEW[k]()); render(); });
+
+$("#open").onchange = async e => {
+  try { data = JSON.parse(await e.target.files[0].text()); data.enlaces ||= {}; render(); msg("Archivo cargado.", true); }
+  catch { msg("Ese archivo no es un data.json válido."); }
+};
+$("#load").onclick = async () => {
+  try { const r = await fetch("launcher/data.json?t=" + Date.now()); data = await r.json(); data.enlaces ||= {}; render(); msg("Cargado desde la web.", true); }
+  catch { msg("No se encontró launcher/data.json en esta web. Usa 'Abrir data.json'."); }
+};
+$("#save").onclick = () => {
+  const ids = data.instancias.map(i => i.id);
+  if (new Set(ids).size !== ids.length) return msg("Hay dos instancias con el mismo ID.");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+  a.download = "data.json"; a.click(); msg("Descargado. Súbelo a launcher/data.json de tu web.", true);
+};
+$("#load").click();
+render();
+</script>
+</body>
+</html>
