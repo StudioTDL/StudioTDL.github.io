@@ -326,6 +326,51 @@ fetch("launcher/data.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
     <a class="btn primary" href="https://discord.gg/uGdWzmVncU" target="_blank" rel="noopener"><svg><use href="#i-discord"/></svg>Entrar al Discord</a>
   </div>
 </section>
+
+<section id="gracias" aria-labelledby="t-gracias" hidden>
+  <div class="wrap">
+    <h2 id="t-gracias">Gracias por <em>estar aquí</em></h2>
+    <p class="lead">Cada visita y cada descarga nos anima a seguir creando. Esto también es de ustedes.</p>
+    <dl class="nums">
+      <div hidden><dt>Visitas a la web</dt><dd id="n-visitas"></dd></div>
+      <div hidden><dt>Descargas del launcher</dt><dd id="n-descargas"></dd><dd class="nota">Incluye actualizaciones</dd></div>
+    </dl>
+  </div>
+</section>
+<style>
+.nums{display:flex;flex-wrap:wrap;gap:1.5rem 4rem;margin-top:2rem}
+.nums div{display:flex;flex-direction:column}.nums [hidden]{display:none}
+.nums dt{order:2;color:var(--mist)}
+.nums dd{font:900 clamp(2.8rem,7vw,4.5rem)/1 var(--display);color:var(--red-hot);font-variant-numeric:tabular-nums}
+.nums .nota{order:3;font:400 .85rem/1.5 var(--body);color:var(--dim)}
+</style>
+<script>
+(() => {
+  const show = (id, n) => {
+    if (!Number.isFinite(n) || n < 1) return;
+    const el = document.getElementById(id);
+    el.textContent = n.toLocaleString("es");
+    el.parentElement.hidden = false;
+    document.getElementById("gracias").hidden = false;
+  };
+  const json = async u => { const r = await fetch(u); if (!r.ok) throw new Error(r.status); return r.json(); };
+
+  // Visitas: suma como mucho 1 al día por navegador, y solo en la web publicada (las pruebas locales no cuentan).
+  const hoy = new Date().toISOString().slice(0, 10);
+  let contado = null;
+  try { contado = localStorage.getItem("tdl-visita"); } catch {}
+  const sumar = location.hostname === "studiotdl.github.io" && contado !== hoy;
+  json(`https://abacus.jasoncameron.dev/${sumar ? "hit" : "get"}/studiotdl.github.io/visitas`).then(d => {
+    if (sumar) try { localStorage.setItem("tdl-visita", hoy); } catch {}
+    show("n-visitas", d.value);
+  }).catch(() => {});
+
+  // Descargas: suma del instalador (.exe) en todas las versiones publicadas en GitHub.
+  json("https://api.github.com/repos/StudioTDL/StudioTDL.github.io/releases?per_page=100").then(rs =>
+    show("n-descargas", rs.flatMap(r => r.assets).filter(a => a.name.endsWith(".exe")).reduce((t, a) => t + a.download_count, 0))
+  ).catch(() => {});
+})();
+</script>
 </main>
 
 <footer>
