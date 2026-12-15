@@ -163,7 +163,7 @@ h1:has(.hero-logo){transform:none;animation:none}.hero-logo{width:min(560px,86vw
       <li><a href="#serie">Serie</a></li>
       <li><a href="#cliente">Cliente</a></li>
       <li><a href="#streamers">Streamers</a></li>
-      <li><a href="#apoyo">Apóyanos</a></li>
+      <li><a href="#apoyo">Tienda</a></li>
       <li><a class="nav-discord" href="https://discord.gg/uGdWzmVncU" target="_blank" rel="noopener">Discord</a></li>
     </ul></nav>
   </div>
@@ -239,8 +239,14 @@ fetch("launcher/data.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
 
 <section id="apoyo" aria-labelledby="t-apoyo">
   <div class="wrap">
-    <h2 id="t-apoyo" class="reveal">Apoya a <em>TDL Studios</em></h2>
+    <h2 id="t-apoyo" class="reveal">Tienda <em>TDL Studios</em></h2>
     <p class="lead reveal">Reserva tu cupo en la serie (también en precompra, mientras la terminamos) o déjanos una donación con un mensaje de apoyo.</p>
+    <div class="acceso reveal">
+      <b>¿Cómo entro a la serie?</b>
+      <p>Solo hay dos formas de entrar al servidor de la serie:</p>
+      <ul><li><b>Comprar tu cupo</b> en la tienda (5 USD).</li><li><b>Ser streamer o creador aceptado</b> por la administración de TDL Studios.</li></ul>
+      <p class="muted-s">Donar en Ko-fi es un apoyo voluntario: <b>no da acceso</b> al servidor.</p>
+    </div>
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:1.5rem">
       <a class="btn primary" id="btn-tienda" href="#" target="_blank" rel="noopener" aria-disabled="true">Comprar cupo · 5 USD<svg><use href="#i-arrow"/></svg></a>
       <a class="btn" id="btn-apoyar" href="#" target="_blank" rel="noopener">Donar en Ko-fi<svg><use href="#i-arrow"/></svg></a>
@@ -249,6 +255,8 @@ fetch("launcher/data.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
   </div>
 </section>
 <style>
+.acceso{margin-top:1.4rem;padding:1rem 1.2rem;border:1px solid rgba(255,40,64,.45);border-left:4px solid #ff2840;background:rgba(255,30,50,.07);border-radius:10px;max-width:640px}
+.acceso p{margin:.4rem 0}.acceso ul{margin:.3rem 0 .4rem 1.2rem;padding:0}.acceso li{margin:.2rem 0}.muted-s{opacity:.7;font-size:.92em}
 .ap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.8rem;margin-top:1.8rem}
 .ap-card{padding:.8rem 1rem;border-left:3px solid #ff2840;background:rgba(255,30,50,.06);border-radius:8px}
 .ap-card p{margin:.3rem 0 0;opacity:.8;font-style:italic}
@@ -311,7 +319,7 @@ fetch("launcher/data.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
 <section class="discord" aria-labelledby="t-disc">
   <div class="wrap reveal">
     <h2 id="t-disc">Únete a la <em>tripulación</em></h2>
-    <p class="lead">Avisos de capítulos, pruebas del juego, eventos y la gente detrás de TDL Studio.</p>
+    <p class="lead">Avisos de la serie, pruebas del juego, eventos y la gente detrás de TDL Studio.</p>
     <a class="btn primary" href="https://discord.gg/uGdWzmVncU" target="_blank" rel="noopener"><svg><use href="#i-discord"/></svg>Entrar al Discord</a>
   </div>
 </section>
