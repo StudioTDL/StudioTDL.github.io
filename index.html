@@ -243,8 +243,8 @@ fetch("launcher/data.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
     <p class="lead reveal">Reserva tu cupo en la serie (también en precompra, mientras la terminamos) o déjanos una donación con un mensaje de apoyo.</p>
     <div class="acceso reveal">
       <b>¿Cómo entro a la serie?</b>
-      <p>Solo hay dos formas de entrar al servidor de la serie:</p>
-      <ul><li><b>Comprar tu cupo</b> en la tienda (5 USD).</li><li><b>Ser streamer o creador aceptado</b> por la administración de TDL Studios.</li></ul>
+      <p>Hay tres formas de entrar al servidor de la serie:</p>
+      <ul><li><b>Comprar tu cupo</b> en la tienda (5 USD).</li><li><b>Ser streamer o creador aceptado</b> por la administración de TDL Studios.</li><li><b>Ganar un cupo</b> en los eventos y sorteos de nuestro Discord.</li></ul>
       <p class="muted-s">Donar en Ko-fi es un apoyo voluntario: <b>no da acceso</b> al servidor.</p>
     </div>
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:1.5rem">
@@ -257,6 +257,7 @@ fetch("launcher/data.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
 <style>
 .acceso{margin-top:1.4rem;padding:1rem 1.2rem;border:1px solid rgba(255,40,64,.45);border-left:4px solid #ff2840;background:rgba(255,30,50,.07);border-radius:10px;max-width:640px}
 .acceso p{margin:.4rem 0}.acceso ul{margin:.3rem 0 .4rem 1.2rem;padding:0}.acceso li{margin:.2rem 0}.muted-s{opacity:.7;font-size:.92em}
+.acceso-mini{padding:.7rem .9rem;border-left:3px solid #ff2840;background:rgba(255,30,50,.08);border-radius:8px}
 .ap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.8rem;margin-top:1.8rem}
 .ap-card{padding:.8rem 1rem;border-left:3px solid #ff2840;background:rgba(255,30,50,.06);border-radius:8px}
 .ap-card p{margin:.3rem 0 0;opacity:.8;font-style:italic}
@@ -286,7 +287,9 @@ fetch("launcher/data.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
     <form id="postulacion" class="reveal" name="postulacion" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
       <input type="hidden" name="form-name" value="postulacion">
       <p hidden><label>No llenar: <input name="bot-field"></label></p>
-      <h3>Postulación</h3>
+      <h3>Postulación al equipo</h3>
+      <p>Este formulario es para <b>formar parte del equipo de TDL Studios</b> y ayudar a crear la serie (actuación, voces, edición, builds, guion, modelado). <b>No es para entrar a jugar.</b></p>
+      <p class="acceso-mini">Para <b>entrar al servidor de la serie</b> necesitas: ser <b>streamer aceptado</b>, <b>comprar tu cupo</b> en la <a href="#apoyo">Tienda</a> o <b>ganar un cupo</b> en los eventos de nuestro Discord.</p>
       <p>Llena esto y te contactamos por Discord. Los campos con * son obligatorios.</p>
       <div class="row">
         <div class="field"><label for="f-nombre">Nombre o apodo *</label><input id="f-nombre" name="nombre" autocomplete="nickname" required maxlength="40"><span class="err" id="e-nombre"></span></div>
