@@ -240,15 +240,15 @@ fetch("launcher/data.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
 <section id="apoyo" aria-labelledby="t-apoyo">
   <div class="wrap">
     <h2 id="t-apoyo" class="reveal">Tienda <em>TDL Studios</em></h2>
-    <p class="lead reveal">Reserva tu cupo en la serie (también en precompra, mientras la terminamos) o déjanos una donación con un mensaje de apoyo.</p>
+    <p class="lead reveal">Consigue el rol <b>Tripulante de Marte</b> en nuestro Discord, con acceso inmediato al canal privado donde los avances de la serie salen antes que en público, o déjanos una donación con un mensaje de apoyo.</p>
     <div class="acceso reveal">
       <b>¿Cómo entro a la serie?</b>
-      <p>Hay tres formas de entrar al servidor de la serie:</p>
-      <ul><li><b>Comprar tu cupo</b> en la tienda (5 USD).</li><li><b>Ser streamer o creador aceptado</b> por la administración de TDL Studios.</li><li><b>Ganar un cupo</b> en los eventos y sorteos de nuestro Discord.</li></ul>
-      <p class="muted-s">Donar en Ko-fi es un apoyo voluntario: <b>no da acceso</b> al servidor.</p>
+      <p>Hay dos formas de entrar al servidor de la serie:</p>
+      <ul><li><b>Ser streamer o creador aceptado</b> por la administración de TDL Studios.</li><li><b>Ganar un cupo</b> en los eventos y sorteos de nuestro Discord.</li></ul>
+      <p class="muted-s">Ni el rol de la tienda ni las donaciones en Ko-fi <b>dan acceso</b> al servidor.</p>
     </div>
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:1.5rem">
-      <a class="btn primary" id="btn-tienda" href="#" target="_blank" rel="noopener" aria-disabled="true">Comprar cupo · 5 USD<svg><use href="#i-arrow"/></svg></a>
+      <a class="btn primary" id="btn-tienda" href="#" target="_blank" rel="noopener" aria-disabled="true">Conseguir el rol · 5 USD<svg><use href="#i-arrow"/></svg></a>
       <a class="btn" id="btn-apoyar" href="#" target="_blank" rel="noopener">Donar en Ko-fi<svg><use href="#i-arrow"/></svg></a>
     </div>
     <div class="ap-grid" id="ap-grid"></div>
@@ -289,7 +289,7 @@ fetch("launcher/data.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
       <p hidden><label>No llenar: <input name="bot-field"></label></p>
       <h3>Postulación al equipo</h3>
       <p>Este formulario es para <b>formar parte del equipo de TDL Studios</b> y ayudar a crear la serie (actuación, voces, edición, builds, guion, modelado). <b>No es para entrar a jugar.</b></p>
-      <p class="acceso-mini">Para <b>entrar al servidor de la serie</b> necesitas: ser <b>streamer aceptado</b>, <b>comprar tu cupo</b> en la <a href="#apoyo">Tienda</a> o <b>ganar un cupo</b> en los eventos de nuestro Discord.</p>
+      <p class="acceso-mini">Para <b>entrar al servidor de la serie</b> necesitas: ser <b>streamer aceptado</b> o <b>ganar un cupo</b> en los eventos de nuestro Discord.</p>
       <p>Llena esto y te contactamos por Discord. Los campos con * son obligatorios.</p>
       <div class="row">
         <div class="field"><label for="f-nombre">Nombre o apodo *</label><input id="f-nombre" name="nombre" autocomplete="nickname" required maxlength="40"><span class="err" id="e-nombre"></span></div>
