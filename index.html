@@ -162,6 +162,8 @@ h1:has(.hero-logo){transform:none;animation:none}.hero-logo{width:min(560px,86vw
       <li><a href="#roblox">Roblox</a></li>
       <li><a href="#serie">Serie</a></li>
       <li><a href="#cliente">Cliente</a></li>
+      <li><a href="#streamers">Streamers</a></li>
+      <li><a href="#apoyo">Apóyanos</a></li>
       <li><a class="nav-discord" href="https://discord.gg/uGdWzmVncU" target="_blank" rel="noopener">Discord</a></li>
     </ul></nav>
   </div>
@@ -210,6 +212,57 @@ h1:has(.hero-logo){transform:none;animation:none}.hero-logo{width:min(560px,86vw
     </div>
   </div>
 </section>
+
+<section id="streamers" aria-labelledby="t-str">
+  <div class="wrap">
+    <h2 id="t-str" class="reveal">Nuestros <em>streamers</em></h2>
+    <p class="lead reveal">Creadores afiliados a TDL Studios. Pásate por sus canales.</p>
+    <div class="str-grid" id="str-grid"><p class="lead">Muy pronto…</p></div>
+  </div>
+</section>
+<style>
+.str-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-top:2rem}
+.str-card{display:flex;align-items:center;gap:.8rem;padding:.9rem 1rem;border:1px solid rgba(255,40,60,.35);border-radius:12px;background:rgba(255,30,50,.06);color:inherit;text-decoration:none;transition:border-color .2s,background .2s}
+.str-card:hover{border-color:#ff2840;background:rgba(255,30,50,.14)}
+.str-card img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid #ff2840;flex:none}
+.str-card b{display:block;font-size:1.05rem}.str-card span{font-size:.85rem;opacity:.7}
+</style>
+<script>
+fetch("launcher/data.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
+  const l=d.streamers||[];if(!l.length)return;const g=document.getElementById("str-grid");g.textContent="";
+  for(const s of l){const a=document.createElement("a");a.className="str-card";a.href=s.url;a.target="_blank";a.rel="noopener";
+    const i=document.createElement("img");i.src=s.foto||"assets/skull.png";i.alt="";i.loading="lazy";
+    const d2=document.createElement("div"),b=document.createElement("b"),p=document.createElement("span");
+    b.textContent=s.nombre;p.textContent=s.plataforma||"";d2.append(b,p);a.append(i,d2);g.append(a);}
+}).catch(()=>{});
+</script>
+
+<section id="apoyo" aria-labelledby="t-apoyo">
+  <div class="wrap">
+    <h2 id="t-apoyo" class="reveal">Apoya a <em>TDL Studios</em></h2>
+    <p class="lead reveal">Reserva tu cupo en la serie (también en precompra, mientras la terminamos) o déjanos una donación con un mensaje de apoyo.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:1.5rem">
+      <a class="btn primary" id="btn-tienda" href="#" target="_blank" rel="noopener" aria-disabled="true">Comprar cupo · 5 USD<svg><use href="#i-arrow"/></svg></a>
+      <a class="btn" id="btn-apoyar" href="#" target="_blank" rel="noopener">Donar en Ko-fi<svg><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="ap-grid" id="ap-grid"></div>
+  </div>
+</section>
+<style>
+.ap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.8rem;margin-top:1.8rem}
+.ap-card{padding:.8rem 1rem;border-left:3px solid #ff2840;background:rgba(255,30,50,.06);border-radius:8px}
+.ap-card p{margin:.3rem 0 0;opacity:.8;font-style:italic}
+</style>
+<script>
+fetch("launcher/data.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
+  const e=d.enlaces||{},t=document.getElementById("btn-tienda"),k=document.getElementById("btn-apoyar");
+  if(e.tienda){t.href=e.tienda;t.removeAttribute("aria-disabled")}else{t.textContent="Tienda · Próximamente"}
+  if(e.apoyar)k.href=e.apoyar;else k.style.display="none";
+  const g=document.getElementById("ap-grid");
+  for(const a of d.apoyos||[]){const c=document.createElement("div");c.className="ap-card";const b=document.createElement("b");b.textContent=a.nombre;c.append(b);
+    if(a.mensaje){const p=document.createElement("p");p.textContent="“"+a.mensaje+"”";c.append(p)}g.append(c)}
+}).catch(()=>{});
+</script>
 
 <section class="serie" id="serie" aria-labelledby="t-serie">
   <div class="wrap serie-grid">
