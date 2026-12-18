@@ -163,7 +163,7 @@ h1:has(.hero-logo){transform:none;animation:none}.hero-logo{width:min(560px,86vw
       <li><a href="#serie">Serie</a></li>
       <li><a href="#cliente">Cliente</a></li>
       <li><a href="#streamers">Streamers</a></li>
-      <li><a href="#apoyo">Tienda</a></li>
+      <li><a href="tienda.html">Tienda</a></li>
       <li><a class="nav-discord" href="https://discord.gg/uGdWzmVncU" target="_blank" rel="noopener">Discord</a></li>
     </ul></nav>
   </div>
@@ -265,7 +265,7 @@ fetch("launcher/data.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
 <script>
 fetch("launcher/data.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
   const e=d.enlaces||{},t=document.getElementById("btn-tienda"),k=document.getElementById("btn-apoyar");
-  if(e.tienda){t.href=e.tienda;t.removeAttribute("aria-disabled")}else{t.textContent="Tienda · Próximamente"}
+  if(e.tienda){t.href=e.tienda;t.removeAttribute("aria-disabled");t.removeAttribute("target")}else{t.textContent="Tienda · Próximamente"}
   if(e.apoyar)k.href=e.apoyar;else k.style.display="none";
   const g=document.getElementById("ap-grid");
   for(const a of d.apoyos||[]){const c=document.createElement("div");c.className="ap-card";const b=document.createElement("b");b.textContent=a.nombre;c.append(b);
